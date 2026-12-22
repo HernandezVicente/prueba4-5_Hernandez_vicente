@@ -10,6 +10,7 @@ public class ParkingFeeCalculator {
         int total = 0;
         int hours = 0;
         int discount = 0;
+        int porcentajeFinDeSemana;
         if (minutes < 0 || minutes > 1440) {
             throw new IllegalArgumentException("Minutes must be between 0 and 1440");
         }
@@ -23,11 +24,12 @@ public class ParkingFeeCalculator {
                         hours = hours + 1;
                     }
                     total = hours * 1200;
-                    if (total > 9600) {
-                        total = 9600;
+                    if (total % 1200 > 0) {
+                        total = total + 1200;
                     }
                     if (weekend == true) {
-                        total = total + total * 20 / 100;
+                        porcentajeFinDeSemana = ( total * 20 ) / 100;
+                        total = total + porcentajeFinDeSemana;
                     }
                 }
             } else {
@@ -40,11 +42,12 @@ public class ParkingFeeCalculator {
                             hours = hours + 1;
                         }
                         total = hours * 600;
-                        if (total > 9600) {
-                            total = 9600;
+                        if (total % 600 > 0) {
+                            total = 600;
                         }
                         if (weekend == true) {
-                            total = total + total * 20 / 100;
+                            porcentajeFinDeSemana = ( total * 20 ) / 100;
+                            total = total + porcentajeFinDeSemana;
                         }
                     }
                 } else {
@@ -57,11 +60,12 @@ public class ParkingFeeCalculator {
                                 hours = hours + 1;
                             }
                             total = hours * 1500;
-                            if (total > 12000) {
-                                total = 12000;
+                            if (total % 1500 > 0) {
+                                total = 1500;
                             }
                             if (weekend == true) {
-                                total = total + total * 20 / 100;
+                                porcentajeFinDeSemana = ( total * 20 ) / 100;
+                                total = total + porcentajeFinDeSemana;
                             }
                         }
                     } else {
